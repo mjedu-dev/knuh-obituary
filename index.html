@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>부고 알림 서비스</title>
+    <meta name="description" content="모바일 부고 알림 서비스입니다.">
+    <!-- 구글 등 검색 엔진 노출 방지 (개인정보 보호) -->
+    <meta name="robots" content="noindex, nofollow">
+    <!-- Google Fonts: 고급스럽고 차분한 느낌을 위해 명조체/고딕체 조합 사용 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- 1. 인트로 화면 -->
+        <div id="view-intro" class="view active">
+            <div class="intro-content">
+                <img src="logo.png" alt="경북대학교병원 로고" class="logo-image">
+                
+                <div class="subtitle-wrapper">
+                    <div class="light-effect"></div>
+                    <div class="flower-decoration">
+                        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" class="chrysanthemum">
+                            <g transform="translate(50, 50)">
+                                <!-- 여러 겹의 꽃잎 (회전 각도 조절로 국화 느낌 표현) -->
+                                <path d="M 0 -5 C 5 -15, 5 -25, 0 -35 C -5 -25, -5 -15, 0 -5" fill="rgba(255, 245, 238, 0.25)" transform="rotate(0)" />
+                                <path d="M 0 -5 C 5 -15, 5 -25, 0 -35 C -5 -25, -5 -15, 0 -5" fill="rgba(255, 245, 238, 0.25)" transform="rotate(30)" />
+                                <path d="M 0 -5 C 5 -15, 5 -25, 0 -35 C -5 -25, -5 -15, 0 -5" fill="rgba(255, 245, 238, 0.25)" transform="rotate(60)" />
+                                <path d="M 0 -5 C 5 -15, 5 -25, 0 -35 C -5 -25, -5 -15, 0 -5" fill="rgba(255, 245, 238, 0.25)" transform="rotate(90)" />
+                                <path d="M 0 -5 C 5 -15, 5 -25, 0 -35 C -5 -25, -5 -15, 0 -5" fill="rgba(255, 245, 238, 0.25)" transform="rotate(120)" />
+                                <path d="M 0 -5 C 5 -15, 5 -25, 0 -35 C -5 -25, -5 -15, 0 -5" fill="rgba(255, 245, 238, 0.25)" transform="rotate(150)" />
+                                <path d="M 0 -5 C 5 -15, 5 -25, 0 -35 C -5 -25, -5 -15, 0 -5" fill="rgba(255, 245, 238, 0.25)" transform="rotate(180)" />
+                                <path d="M 0 -5 C 5 -15, 5 -25, 0 -35 C -5 -25, -5 -15, 0 -5" fill="rgba(255, 245, 238, 0.25)" transform="rotate(210)" />
+                                <path d="M 0 -5 C 5 -15, 5 -25, 0 -35 C -5 -25, -5 -15, 0 -5" fill="rgba(255, 245, 238, 0.25)" transform="rotate(240)" />
+                                <path d="M 0 -5 C 5 -15, 5 -25, 0 -35 C -5 -25, -5 -15, 0 -5" fill="rgba(255, 245, 238, 0.25)" transform="rotate(270)" />
+                                <path d="M 0 -5 C 5 -15, 5 -25, 0 -35 C -5 -25, -5 -15, 0 -5" fill="rgba(255, 245, 238, 0.25)" transform="rotate(300)" />
+                                <path d="M 0 -5 C 5 -15, 5 -25, 0 -35 C -5 -25, -5 -15, 0 -5" fill="rgba(255, 245, 238, 0.25)" transform="rotate(330)" />
+                                <!-- 안쪽 꽃잎 -->
+                                <path d="M 0 -3 C 3 -10, 3 -18, 0 -25 C -3 -18, -3 -10, 0 -3" fill="rgba(255, 245, 238, 0.35)" transform="rotate(15)" />
+                                <path d="M 0 -3 C 3 -10, 3 -18, 0 -25 C -3 -18, -3 -10, 0 -3" fill="rgba(255, 245, 238, 0.35)" transform="rotate(75)" />
+                                <path d="M 0 -3 C 3 -10, 3 -18, 0 -25 C -3 -18, -3 -10, 0 -3" fill="rgba(255, 245, 238, 0.35)" transform="rotate(135)" />
+                                <path d="M 0 -3 C 3 -10, 3 -18, 0 -25 C -3 -18, -3 -10, 0 -3" fill="rgba(255, 245, 238, 0.35)" transform="rotate(195)" />
+                                <path d="M 0 -3 C 3 -10, 3 -18, 0 -25 C -3 -18, -3 -10, 0 -3" fill="rgba(255, 245, 238, 0.35)" transform="rotate(255)" />
+                                <path d="M 0 -3 C 3 -10, 3 -18, 0 -25 C -3 -18, -3 -10, 0 -3" fill="rgba(255, 245, 238, 0.35)" transform="rotate(315)" />
+                                <!-- 중앙 꽃술 -->
+                                <circle cx="0" cy="0" r="6" fill="rgba(255, 245, 238, 0.5)" />
+                            </g>
+                        </svg>
+                    </div>
+                    <p class="subtitle">기억하겠습니다.<br>그리고 잊지 않겠습니다.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. 메인 화면 (부고장 목록) -->
+        <div id="view-main" class="view">
+            <header class="app-header">
+                <h2>부고 알림 서비스</h2>
+            </header>
+            <div class="content-container">
+                <button id="btn-create-new" class="btn-primary large">부고장 만들기 +</button>
+                <h3 class="list-title">내 부고장 목록</h3>
+                <ul id="obituary-list" class="item-list">
+                    <!-- JS에서 동적 렌더링 -->
+                </ul>
+            </div>
+        </div>
+
+        <!-- 3. 부고장 작성 폼 화면 -->
+        <div id="view-create" class="view">
+            <header class="app-header">
+                <button class="btn-back" onclick="location.hash='#main'">←</button>
+                <h2 id="form-header-title">부고장 작성</h2>
+            </header>
+            <div class="content-container scroll-content">
+                <form id="form-obituary">
+                    <input type="hidden" id="input-id">
+                    
+                    <div class="form-group">
+                        <label for="input-room">1. 호실 선택</label>
+                        <select id="input-room" required>
+                            <option value="">선택해주세요</option>
+                            <option value="1호">1호</option>
+                            <option value="2호">2호</option>
+                            <option value="3호">3호</option>
+                            <option value="5호">5호</option>
+                            <option value="6호">6호</option>
+                            <option value="7호">7호</option>
+                            <option value="8호">8호</option>
+                            <option value="9호">9호</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="input-name">2. 고인 성함</label>
+                        <input type="text" id="input-name" placeholder="예: 홍길동" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="input-expression">3. 종교별 표현</label>
+                        <select id="input-expression" required>
+                            <option value="별세">별세</option>
+                            <option value="선종">선종</option>
+                            <option value="소천">소천</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>4. 가족 정보 (관계 및 이름)</label>
+                        <p class="help-text">한 줄에 여러 이름을 쉼표로 적을 수 있습니다.</p>
+                        <div id="family-list-container">
+                            <!-- 초기 가족 입력칸 1개 (JS에서 추가) -->
+                        </div>
+                        <button type="button" id="btn-add-family" class="btn-secondary small">+ 추가</button>
+                    </div>
+
+                    <div class="form-group row-group">
+                        <div class="half">
+                            <label for="input-casket-date">5. 입관 날짜</label>
+                            <input type="date" id="input-casket-date" required>
+                        </div>
+                        <div class="half">
+                            <label for="input-casket-time">6. 입관 시간</label>
+                            <select id="input-casket-time" required>
+                                <option value="09:30">09시 30분</option>
+                                <option value="11:00">11시 00분</option>
+                                <option value="13:00">13시 00분</option>
+                                <option value="14:30">14시 30분</option>
+                                <option value="16:00">16시 00분</option>
+                                <option value="18:00">18시 00분</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group row-group">
+                        <div class="half">
+                            <label for="input-funeral-date">7. 발인 날짜</label>
+                            <input type="date" id="input-funeral-date" required>
+                        </div>
+                        <div class="half">
+                            <label for="input-funeral-time">8. 발인 시간</label>
+                            <!-- 자유 입력 가능한 시간 폼 -->
+                            <input type="time" id="input-funeral-time" value="09:30" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="input-address">9. 장례식장 주소</label>
+                        <input type="text" id="input-address" value="대구광역시 중구 동덕로 130 경북대병원 장례식장" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>10. 마음 전하실 곳 (계좌 정보)</label>
+                        <div id="account-list-container">
+                            <!-- 계좌 입력칸 (JS에서 추가) -->
+                        </div>
+                        <button type="button" id="btn-add-account" class="btn-secondary small">+ 추가</button>
+                    </div>
+
+                    <button type="submit" class="btn-primary">만들기</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- 4. 부고장 관리 화면 -->
+        <div id="view-manage" class="view">
+            <header class="app-header">
+                <button class="btn-back" onclick="location.hash='#main'">←</button>
+                <h2>부고장 관리</h2>
+            </header>
+            <div class="content-container">
+                <div class="manage-card" id="manage-info">
+                    <!-- JS 렌더링 -->
+                </div>
+                
+                <div class="qr-container">
+                    <p class="qr-instruction">상주님께 아래 <strong>QR 코드</strong>를 기본 카메라로<br>비춰보시라고 안내해 주세요.</p>
+                    <img id="qr-image" src="" alt="부고장 QR 코드" class="qr-code">
+                </div>
+                
+                <div class="action-buttons">
+                    <button id="btn-view-obituary" class="btn-action">부고장 보기</button>
+                    <button id="btn-copy-link" class="btn-action">링크 생성/복사</button>
+                    <button id="btn-edit-obituary" class="btn-action">수정</button>
+                    <button id="btn-delete-obituary" class="btn-danger">삭제</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5. 부고장 상세 화면 (실제 공유되는 화면) -->
+        <div id="view-detail" class="view">
+            <!-- 에러 메시지 표시용 (삭제된 경우) -->
+            <div id="detail-error" class="hidden">
+                <p>삭제되었거나 존재하지 않는 부고장입니다.</p>
+            </div>
+            
+            <div id="detail-content" class="hidden detail-wrapper scroll-content">
+                <div class="obituary-header">
+                    <h2>訃告</h2>
+                </div>
+                
+                <div class="obituary-body">
+                    <p class="main-notice">故 <span id="dt-name"></span> 님이 <span id="dt-expression"></span> 하셨기에 삼가 알립니다.</p>
+                    <p class="room-number" id="dt-room"></p>
+                    
+                    <div class="family-section" id="dt-family">
+                        <!-- JS 렌더링: 아들: 홍길동, ... -->
+                    </div>
+                    
+                    <div class="schedule-section">
+                        <p>입관: <span id="dt-casket"></span></p>
+                        <p>발인: <span id="dt-funeral"></span></p>
+                    </div>
+                    
+                    <div class="address-section">
+                        <p>주소:</p>
+                        <p id="dt-address" class="address-text"></p>
+                        
+                        <!-- 구글 맵 임베드 -->
+                        <div class="map-container">
+                            <iframe id="dt-map-iframe" width="100%" height="250" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                        </div>
+                        
+                        <button id="btn-map" class="btn-map">길찾기 (네이버 지도)</button>
+                    </div>
+                    
+                    <div class="account-section">
+                        <h3>마음 전하실 곳</h3>
+                        <p class="account-hint">성함을 누르시면 보입니다.</p>
+                        <ul id="dt-account-list" class="account-list">
+                            <!-- JS 렌더링 -->
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="flower-decoration bottom-flower">
+                    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" class="chrysanthemum">
+                        <g transform="translate(50, 50) scale(0.6)">
+                            <!-- SVG 재사용 -->
+                            <path d="M 0 -5 C 5 -15, 5 -25, 0 -35 C -5 -25, -5 -15, 0 -5" fill="rgba(63, 61, 58, 0.15)" transform="rotate(0)" />
+                            <path d="M 0 -5 C 5 -15, 5 -25, 0 -35 C -5 -25, -5 -15, 0 -5" fill="rgba(63, 61, 58, 0.15)" transform="rotate(30)" />
+                            <path d="M 0 -5 C 5 -15, 5 -25, 0 -35 C -5 -25, -5 -15, 0 -5" fill="rgba(63, 61, 58, 0.15)" transform="rotate(60)" />
+                            <path d="M 0 -5 C 5 -15, 5 -25, 0 -35 C -5 -25, -5 -15, 0 -5" fill="rgba(63, 61, 58, 0.15)" transform="rotate(90)" />
+                            <path d="M 0 -5 C 5 -15, 5 -25, 0 -35 C -5 -25, -5 -15, 0 -5" fill="rgba(63, 61, 58, 0.15)" transform="rotate(120)" />
+                            <path d="M 0 -5 C 5 -15, 5 -25, 0 -35 C -5 -25, -5 -15, 0 -5" fill="rgba(63, 61, 58, 0.15)" transform="rotate(150)" />
+                            <path d="M 0 -5 C 5 -15, 5 -25, 0 -35 C -5 -25, -5 -15, 0 -5" fill="rgba(63, 61, 58, 0.15)" transform="rotate(180)" />
+                            <path d="M 0 -5 C 5 -15, 5 -25, 0 -35 C -5 -25, -5 -15, 0 -5" fill="rgba(63, 61, 58, 0.15)" transform="rotate(210)" />
+                            <path d="M 0 -5 C 5 -15, 5 -25, 0 -35 C -5 -25, -5 -15, 0 -5" fill="rgba(63, 61, 58, 0.15)" transform="rotate(240)" />
+                            <path d="M 0 -5 C 5 -15, 5 -25, 0 -35 C -5 -25, -5 -15, 0 -5" fill="rgba(63, 61, 58, 0.15)" transform="rotate(270)" />
+                            <path d="M 0 -5 C 5 -15, 5 -25, 0 -35 C -5 -25, -5 -15, 0 -5" fill="rgba(63, 61, 58, 0.15)" transform="rotate(300)" />
+                            <path d="M 0 -5 C 5 -15, 5 -25, 0 -35 C -5 -25, -5 -15, 0 -5" fill="rgba(63, 61, 58, 0.15)" transform="rotate(330)" />
+                            <path d="M 0 -3 C 3 -10, 3 -18, 0 -25 C -3 -18, -3 -10, 0 -3" fill="rgba(63, 61, 58, 0.2)" transform="rotate(15)" />
+                            <path d="M 0 -3 C 3 -10, 3 -18, 0 -25 C -3 -18, -3 -10, 0 -3" fill="rgba(63, 61, 58, 0.2)" transform="rotate(75)" />
+                            <path d="M 0 -3 C 3 -10, 3 -18, 0 -25 C -3 -18, -3 -10, 0 -3" fill="rgba(63, 61, 58, 0.2)" transform="rotate(135)" />
+                            <path d="M 0 -3 C 3 -10, 3 -18, 0 -25 C -3 -18, -3 -10, 0 -3" fill="rgba(63, 61, 58, 0.2)" transform="rotate(195)" />
+                            <path d="M 0 -3 C 3 -10, 3 -18, 0 -25 C -3 -18, -3 -10, 0 -3" fill="rgba(63, 61, 58, 0.2)" transform="rotate(255)" />
+                            <path d="M 0 -3 C 3 -10, 3 -18, 0 -25 C -3 -18, -3 -10, 0 -3" fill="rgba(63, 61, 58, 0.2)" transform="rotate(315)" />
+                            <circle cx="0" cy="0" r="6" fill="rgba(63, 61, 58, 0.3)" />
+                        </g>
+                    </svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- 계좌 정보 모달 -->
+        <div id="modal-account" class="modal hidden">
+            <div class="modal-content">
+                <h4 id="md-name"></h4>
+                <p id="md-bank"></p>
+                <p id="md-number" class="account-number"></p>
+                <div class="modal-actions">
+                    <button id="btn-copy-account" class="btn-primary">복사</button>
+                    <button id="btn-close-modal" class="btn-secondary">닫기</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 알림 토스트 메시지 -->
+        <div id="toast-message" class="toast hidden"></div>
+    </div>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>
